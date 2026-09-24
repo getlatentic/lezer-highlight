@@ -1,3 +1,9 @@
+## 1.2.4 (2026-09-24)
+
+### Bug fixes
+
+Fix the precedence ordering of highlighting rules targeting the same node added from different sources.
+
 ## 1.2.3 (2025-10-26)
 
 ### Bug fixes
