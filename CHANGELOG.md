@@ -1,3 +1,9 @@
+## 1.2.5 (2026-09-28)
+
+### Bug fixes
+
+Fix a regression that caused newly added highlighting rules with the same amount of context as existing ones to not be applied.
+
 ## 1.2.4 (2026-09-24)
 
 ### Bug fixes
