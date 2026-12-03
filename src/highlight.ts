@@ -384,7 +384,7 @@ class HighlightBuilder {
     if (mounted && mounted.overlay) {
       let inner = cursor.node.enter(mounted.overlay[0].from + start, 1)!
       let innerHighlighters = this.highlighters.filter(h => !h.scope || h.scope(mounted!.tree.type))
-      let hasChild = cursor.firstChild()
+      let hasChild = cursor.childAfter(from)
       for (let i = 0, pos = start;; i++) {
         let next = i < mounted.overlay.length ? mounted.overlay[i] : null
         let nextPos = next ? next.from + start : end
@@ -405,7 +405,7 @@ class HighlightBuilder {
         }
       }
       if (hasChild) cursor.parent()
-    } else if (cursor.firstChild()) {
+    } else if (cursor.childAfter(from)) {
       if (mounted) inheritedClass = ""
       do {
         if (cursor.to <= from) continue

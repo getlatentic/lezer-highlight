@@ -1,3 +1,11 @@
+## @latentic/lezer-highlight 1.0.0
+
+Based on @lezer/highlight 1.2.5.
+
+### Performance
+
+Highlighting a range enters each node's children at the first child that ends after the range start, so a range deep inside a large tree no longer visits every node before it.
+
 ## 1.2.5 (2026-09-28)
 
 ### Bug fixes
