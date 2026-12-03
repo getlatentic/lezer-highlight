@@ -1,6 +1,6 @@
 {
   "name": "@latentic/lezer-highlight",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Drop-in @lezer/highlight with faster highlighting of a range deep inside a large tree",
   "main": "dist/index.cjs",
   "type": "module",
