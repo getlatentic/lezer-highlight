@@ -2,3 +2,4 @@
 /dist/*
 .tern-*
 .rpt2_cache
+/.pack/
