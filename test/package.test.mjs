@@ -23,3 +23,10 @@ test("the CommonJS entry exports what the ES module exports", async () => {
   assert.deepEqual(Object.keys(cjs).filter(k => k != "__esModule").sort(), Object.keys(esm).sort())
   assert.equal(typeof cjs.highlightTree, "function")
 })
+
+test("the CommonJS entry is a plain exports object, as upstream's is", () => {
+  // A transpiled default import reads `.default` from a module marked
+  // __esModule, and the whole exports object from one that is not.
+  let cjs = createRequire(import.meta.url)("../dist/index.cjs")
+  assert.equal(Object.getOwnPropertyDescriptor(cjs, "__esModule"), undefined)
+})
