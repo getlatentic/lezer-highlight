@@ -6,6 +6,7 @@ It highlights a range deep inside a large tree as fast as a range at the start.
 | this package | upstream base | change |
 |---|---|---|
 | 1.0.0 | 1.2.5 | `highlightRange` enters a node's children at `childAfter(from)` |
+| 1.0.1 | 1.2.5 | CommonJS types in `dist/index.d.cts`; `index.cjs` built as upstream builds it |
 
 Upstream enters every node's children with `firstChild()` and steps over each
 child that ends before the range. CodeMirror highlights the visible range on
@@ -37,7 +38,7 @@ the application's root `package.json`:
 {
   "pnpm": {
     "overrides": {
-      "@lezer/highlight": "npm:@latentic/lezer-highlight@^1.0.0"
+      "@lezer/highlight": "npm:@latentic/lezer-highlight@^1.0.1"
     }
   }
 }

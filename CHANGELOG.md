@@ -1,3 +1,13 @@
+## @latentic/lezer-highlight 1.0.1
+
+Based on @lezer/highlight 1.2.5.
+
+### Bug fixes
+
+Ship CommonJS types as `dist/index.d.cts`, so a CommonJS TypeScript project using `nodenext` resolution finds them.
+
+Build `dist/index.cjs` without the `__esModule` marker, as upstream does.
+
 ## @latentic/lezer-highlight 1.0.0
 
 Based on @lezer/highlight 1.2.5.
