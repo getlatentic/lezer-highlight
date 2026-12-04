@@ -3,3 +3,4 @@
 .tern-*
 .rpt2_cache
 /.pack/
+/bench/upstream/node_modules/

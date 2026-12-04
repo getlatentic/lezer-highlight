@@ -1,3 +1,11 @@
+## @latentic/lezer-highlight 1.0.2
+
+Based on @lezer/highlight 1.2.5.
+
+### Bug fixes
+
+Build with `@marijn/buildtool` 1.2.1, which writes `dist/index.d.cts` and an `index.cjs` without the `__esModule` marker itself. The build no longer edits its output.
+
 ## @latentic/lezer-highlight 1.0.1
 
 Based on @lezer/highlight 1.2.5.

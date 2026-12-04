@@ -1,0 +1,11 @@
+{
+  "name": "lezer-highlight-bench-upstream",
+  "private": true,
+  "description": "The published @lezer/highlight with the grammar versions the fork tests against, for pnpm bench",
+  "dependencies": {
+    "@lezer/common": "1.5.7",
+    "@lezer/highlight": "1.2.5",
+    "@lezer/javascript": "1.5.7",
+    "@lezer/markdown": "1.8.3"
+  }
+}
