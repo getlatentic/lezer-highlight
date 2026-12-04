@@ -44,6 +44,13 @@ export const grammars = {
   })),
 }
 
+// The seed for a grammar's random ranges.
+export function seedFor(name) {
+  let seed = 0
+  for (let ch of name) seed = (seed * 31 + ch.charCodeAt(0)) >>> 0
+  return seed
+}
+
 export function random(seed) {
   return () => {
     seed = (seed + 0x6d2b79f5) | 0

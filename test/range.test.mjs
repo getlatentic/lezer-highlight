@@ -8,7 +8,7 @@ import assert from "node:assert/strict"
 import {IterMode, NodeProp} from "@lezer/common"
 import {highlightTree} from "../dist/index.js"
 import {referenceHighlightTree} from "./reference.mjs"
-import {grammars, highlighters, javascriptDocument, markdownDocument, random} from "./fixtures.mjs"
+import {grammars, highlighters, javascriptDocument, markdownDocument, random, seedFor} from "./fixtures.mjs"
 
 function spans(walk, tree, from, to, enter) {
   let out = []
@@ -76,7 +76,7 @@ for (let [name, grammar] of Object.entries(grammars)) {
   })
 
   test(`${name}: random ranges of a large document`, () => {
-    let tree = grammar.parse(large[name]), next = random(name.length)
+    let tree = grammar.parse(large[name]), next = random(seedFor(name))
     for (let i = 0; i < 1500; i++) {
       let from = Math.floor(next() * tree.length)
       let to = i % 7 == 0 ? from : Math.min(tree.length, from + 1 + Math.floor(next() * 4000))
@@ -85,6 +85,11 @@ for (let [name, grammar] of Object.entries(grammars)) {
     assertSameAsPublished(tree, tree.length - 200, tree.length)
   })
 }
+
+test("each grammar draws its own random ranges", () => {
+  let names = Object.keys(grammars)
+  assert.equal(new Set(names.map(seedFor)).size, names.length)
+})
 
 // The negative arm: a walk that enters one position too late must be caught,
 // or the comparisons above prove nothing.

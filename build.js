@@ -12,5 +12,5 @@ let main = join(dirname(fileURLToPath(import.meta.url)), "src", "highlight.ts")
 if (process.argv.includes("--watch")) {
   watch([main], [], {tsOptions})
 } else {
-  build(main, {tsOptions})
+  build(main, {tsOptions}).then(result => { if (!result) process.exit(1) })
 }
